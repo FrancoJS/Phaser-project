@@ -1,158 +1,61 @@
-# Phaser Vite TypeScript Template
+Industrial Hell — Demo Metroidvania 2D
 
-This is a Phaser project template that uses Vite for bundling. It supports hot-reloading for quick development workflow, includes TypeScript support and scripts to generate production-ready builds.
+Proyecto provisional de una demo lateral 2D desarrollada con Phaser, TypeScript y Vite.
 
-**[This Template is also available as a JavaScript version.](https://github.com/phaserjs/template-vite)**
+La meta no es construir todavía el videojuego completo, sino crear una demo vertical de 10 a 15 minutos que permita validar:
 
-### Versions
+La atmósfera.
 
-This template has been updated for:
+La identidad visual.
 
-- [Phaser 4](https://github.com/phaserjs/phaser)
-- [Vite 6.3.1](https://github.com/vitejs/vite)
-- [TypeScript 5.7.2](https://github.com/microsoft/TypeScript)
+La escala del mundo.
 
-![screenshot](screenshot.png)
+El movimiento del protagonista.
 
-## Requirements
+El combate básico.
 
-[Node.js](https://nodejs.org) is required to install dependencies and run scripts via `npm`.
+La exploración.
 
-## Available Commands
+La narrativa ambiental.
 
-| Command | Description |
-|---------|-------------|
-| `npm install` | Install project dependencies |
-| `npm run dev` | Launch a development web server |
-| `npm run build` | Create a production build in the `dist` folder |
-| `npm run dev-nolog` | Launch a development web server without sending anonymous data (see "About log.js" below) |
-| `npm run build-nolog` | Create a production build in the `dist` folder without sending anonymous data (see "About log.js" below) |
+El interés que produce el misterio.
 
-## Writing Code
+La viabilidad de continuar el proyecto.
 
-After cloning the repo, run `npm install` from your project directory. Then, you can start the local development server by running `npm run dev`.
+Concepto resumido
 
-The local development server runs on `http://localhost:8080` by default. Please see the Vite documentation if you wish to change this, or add SSL support.
+Miles de años después de la desaparición de la humanidad, un hombre común recorre una megastructura industrial buscando pruebas de que aquella civilización realmente existió.
 
-Once the server is running you can edit any of the files in the `src` folder. Vite will automatically recompile your code and then reload the browser.
+En su apogeo, la humanidad construyó una máquina capaz de detectar entidades ocultas fuera de nuestra dimensión. Cuando esas entidades descubrieron que podían ser observadas, comenzaron a intervenir sobre mentes, máquinas y cuerpos, provocando la destrucción de la civilización desde su interior.
 
-## Template Project Structure
+El protagonista explorará ruinas, grabaciones, cuerpos fusionados con maquinaria y sistemas que continúan funcionando después de milenios. La historia no se explicará directamente: el jugador deberá reconstruirla.
 
-We have provided a default project structure to get you started. This is as follows:
+Documentación
 
-## Template Project Structure
+docs/GAME_VISION.md: visión general, pilares y propuesta de valor.
 
-We have provided a default project structure to get you started:
+docs/STORY_FOUNDATION.md: historia, mundo, catástrofe y protagonista.
 
-| Path                         | Description                                                |
-|------------------------------|------------------------------------------------------------|
-| `index.html`                 | A basic HTML page to contain the game.                     |
-| `public/assets`              | Game sprites, audio, etc. Served directly at runtime.      |
-| `public/style.css`           | Global layout styles.                                      |
-| `src/main.ts`                | Application bootstrap.                                     |
-| `src/game`                   | Folder containing the game code.                           |
-| `src/game/main.ts`           | Game entry point: configures and starts the game.          |
-| `src/game/scenes`            | Folder with all Phaser game scenes.                        | 
+docs/DEMO_SCOPE.md: alcance exacto de la demo y recorrido de 15 minutos.
 
+docs/ART_DIRECTION.md: dirección artística, cámara, composición y flujo de arte.
 
-## Handling Assets
+docs/GAMEPLAY.md: movimiento, combate, exploración y prototipos.
 
-Vite supports loading assets via JavaScript module `import` statements.
+docs/TECHNICAL_DESIGN.md: arquitectura técnica mínima para Phaser.
 
-This template provides support for both embedding assets and also loading them from a static folder. To embed an asset, you can import it at the top of the JavaScript file you are using it in:
+docs/ROADMAP.md: fases, entregables y orden de desarrollo.
 
-```js
-import logoImg from './assets/logo.png'
-```
+docs/REFERENCES.md: uso correcto de las referencias.
 
-To load static files such as audio files, videos, etc place them into the `public/assets` folder. Then you can use this path in the Loader calls within Phaser:
+docs/DECISIONS_AND_OPEN_QUESTIONS.md: decisiones tomadas y preguntas pendientes.
 
-```js
-preload ()
-{
-    //  This is an example of an imported bundled image.
-    //  Remember to import it at the top of this file
-    this.load.image('logo', logoImg);
+docs/CODEX_START_PROMPT.md: contexto inicial para pedir a Codex un plan.
 
-    //  This is an example of loading a static image
-    //  from the public/assets folder:
-    this.load.image('background', 'assets/bg.png');
-}
-```
+AGENTS.md: reglas de trabajo para agentes de código.
 
-When you issue the `npm run build` command, all static assets are automatically copied to the `dist/assets` folder.
+Principio de desarrollo
 
-## Deploying to Production
+Primero demostrar la experiencia; después producir su versión definitiva.
 
-After you run the `npm run build` command, your code will be built into a single bundle and saved to the `dist` folder, along with any other assets your project imported, or stored in the public assets folder.
-
-In order to deploy your game, you will need to upload *all* of the contents of the `dist` folder to a public facing web server.
-
-## Customizing the Template
-
-### Vite
-
-If you want to customize your build, such as adding plugin (i.e. for loading CSS or fonts), you can modify the `vite/config.*.mjs` file for cross-project changes, or you can modify and/or create new configuration files and target them in specific npm tasks inside of `package.json`. Please see the [Vite documentation](https://vitejs.dev/) for more information.
-
-## About log.js
-
-If you inspect our node scripts you will see there is a file called `log.js`. This file makes a single silent API call to a domain called `gryzor.co`. This domain is owned by Phaser Studio Inc. The domain name is a homage to one of our favorite retro games.
-
-We send the following 3 pieces of data to this API: The name of the template being used (vue, react, etc). If the build was 'dev' or 'prod' and finally the version of Phaser being used.
-
-At no point is any personal data collected or sent. We don't know about your project files, device, browser or anything else. Feel free to inspect the `log.js` file to confirm this.
-
-Why do we do this? Because being open source means we have no visible metrics about which of our templates are being used. We work hard to maintain a large and diverse set of templates for Phaser developers and this is our small anonymous way to determine if that work is actually paying off, or not. In short, it helps us ensure we're building the tools for you.
-
-However, if you don't want to send any data, you can use these commands instead:
-
-Dev:
-
-```bash
-npm run dev-nolog
-```
-
-Build:
-
-```bash
-npm run build-nolog
-```
-
-Or, to disable the log entirely, simply delete the file `log.js` and remove the call to it in the `scripts` section of `package.json`:
-
-Before:
-
-```json
-"scripts": {
-    "dev": "node log.js dev & dev-template-script",
-    "build": "node log.js build & build-template-script"
-},
-```
-
-After:
-
-```json
-"scripts": {
-    "dev": "dev-template-script",
-    "build": "build-template-script"
-},
-```
-
-Either of these will stop `log.js` from running. If you do decide to do this, please could you at least join our Discord and tell us which template you're using! Or send us a quick email. Either will be super-helpful, thank you.
-
-## Join the Phaser Community!
-
-We love to see what developers like you create with Phaser! It really motivates us to keep improving. So please join our community and show-off your work 😄
-
-**Visit:** The [Phaser website](https://phaser.io) and follow on [Phaser Twitter](https://twitter.com/phaser_)<br />
-**Play:** Some of the amazing games [#madewithphaser](https://twitter.com/search?q=%23madewithphaser&src=typed_query&f=live)<br />
-**Learn:** [API Docs](https://newdocs.phaser.io), [Support Forum](https://phaser.discourse.group/) and [StackOverflow](https://stackoverflow.com/questions/tagged/phaser-framework)<br />
-**Discord:** Join us on [Discord](https://discord.gg/phaser)<br />
-**Code:** 2000+ [Examples](https://labs.phaser.io)<br />
-**Read:** The [Phaser World](https://phaser.io/community/newsletter) Newsletter<br />
-
-Created by [Phaser Studio](mailto:support@phaser.io). Powered by coffee, anime, pixels and love.
-
-The Phaser logo and characters are &copy; 2011 - 2025 Phaser Studio Inc.
-
-All rights reserved.
+El proyecto debe priorizar una demo terminable por una sola persona. Durante el prototipo se permiten rectángulos, siluetas, sprites temporales, sonidos provisionales y escenarios en gris.
