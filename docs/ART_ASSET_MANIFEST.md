@@ -37,7 +37,53 @@ Los recortes se generaron sobre chroma uniforme, se limpiaron localmente y se re
 
 ## Pendiente
 
-- Spritesheets y animaciones cuadro a cuadro.
+- Animaciones cuadro a cuadro del contenido posterior a la apertura.
 - Variantes de daño o destrucción que no dependan únicamente de tint.
 - Efectos pixel art para ataque, pulso, carga, impactos y rescate.
 - Revisión jugable externa de contraste en todos los tramos del recorrido.
+
+## Apertura jugable V1
+
+### Fondos pixel art
+
+| Asset | Archivo | Tamaño | Función |
+|---|---|---:|---|
+| Comunidad | `public/assets/opening/backgrounds/community.png` | `640×360` | Hábitat, vegetación, talleres y cielo artificial |
+| Puente oriental | `public/assets/opening/backgrounds/east-bridge.png` | `640×360` | Puente contemplativo y arquitectura monumental |
+
+Los tres estudios del precipicio se conservan como material de producción, pero están retirados de la integración directa mientras se valida una composición sin cortes entre capas. El runtime usa temporalmente un fondo geométrico sobrio por profundidad y una pasarela modular clara.
+
+| Plano conservado | Archivo | Tamaño | Uso futuro previsto |
+|---|---|---:|---:|
+| Pozo lejano | `public/assets/opening/precipice/far.png` | `640×360` | Fondo lejano |
+| Arquitectura intermedia | `public/assets/opening/precipice/mid.png` | `640×360`, alpha | Fondo medio |
+| Plataforma y muro cercano | `public/assets/opening/precipice/foreground.png` | `960×360`, alpha | Plano cercano |
+
+El plano jugable conserva colliders invisibles separados del arte. El spritesheet del protagonista no fue regenerado durante esta corrección.
+
+Los tres fondos se generaron con ImageGen en modo integrado y después se adaptaron localmente a `640×360`, paleta reducida y clusters `2×2` sin antialiasing.
+
+Prompts finales resumidos:
+
+- Precipicio lejano: pozo vertical aparentemente infinito, grandes masas laterales, puentes distantes, luz atmosférica fría y espacio negativo central.
+- Precipicio intermedio: soportes, tuberías y pasarelas aisladas sobre chroma uniforme, siempre por debajo del contraste del plano jugable.
+- Precipicio cercano: plataforma quebrada continua y muro monumental con esclusa sobre chroma uniforme; espacio limpio para la silueta del personaje.
+- Comunidad: hábitat industrial adaptado con viviendas, cultivos, agua, taller, ropa y cielo azul proyectado con costuras visibles; sin personajes.
+- Puente: puente metálico continuo, monumentos industriales abstractos, maquinaria suspendida y profundidad azul fría; sin personajes ni huellas.
+
+Los conceptos se usaron como referencias de composición, paleta y atmósfera, no como imágenes para copiar literalmente.
+
+### Sprites y módulos
+
+| Asset | Archivo | Tamaño | Contenido |
+|---|---|---:|---|
+| Personajes | `public/assets/opening/characters/opening-characters.png` | `480×640` | Protagonista exterior/interior, estados contextuales, 3 NPC y 4 habitantes ambientales |
+| Cámara de esclusa | `public/assets/opening/environment/airlock-chamber-v2.png` | `320×180` | Sala de transición con inyector de desintoxicación y luces térmicas |
+| Puerta de esclusa | `public/assets/opening/environment/airlock-door-v2.png` | `512×160` | 8 frames de apertura y cierre para puerta exterior e interior |
+| Vapor de desintoxicación | `public/assets/opening/environment/airlock-vapor-v2.png` | `768×128` | 6 frames de vapor denso bajo el inyector central |
+| Panel | `public/assets/opening/environment/interaction-panel.png` | `32×32` | Panel interactivo |
+| Evidencia | `public/assets/opening/environment/trail-evidence.png` | `64×32` | Rastros humanos y marca no humana |
+
+Los sprites modulares son pixel art original generado localmente sobre cuadrícula y mantienen el collider `22×40` separado de la silueta visual.
+
+La esclusa occidental y la oriental usan una transición visual aislada: la puerta del mundo se retira, el explorador entra en una cámara a pantalla completa, recibe vapor de desintoxicación, cambia el equipo respiratorio y reaparece al otro lado. La separación evita que la cámara o Arcade Physics expongan huecos entre escenarios durante la transición. La futura versión con puertas físicas solo se retomará después de validar una composición de referencia completa.

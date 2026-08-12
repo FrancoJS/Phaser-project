@@ -74,20 +74,29 @@ La apertura puede consumir entre tres y cuatro minutos. Este valor es un presupu
 
 ## Preguntas abiertas
 
-- Cantidad, identidad y relación de los compañeros con el protagonista.
-- Motivo por el que partieron sin esperarlo.
-- Si dejaron un mensaje o solo evidencia ambiental.
-- Diseño exacto del equipo respiratorio y qué parte se retira dentro del hábitat.
-- Nombre, cultura y creencias concretas de la comunidad.
-- Cuántos NPC serán interactivos y qué información parcial conserva cada uno.
-- Diseño definitivo del cielo artificial y sus posibles imperfecciones.
-- Si el puente incorpora un salto básico o permanece completamente contemplativo.
-- Evidencia concreta encontrada después del puente.
+- Nombre y relación personal exacta de la exploradora veterana y el explorador joven.
+- Nombre definitivo de la comunidad.
 - Momento y forma exactos de la primera aparición de la criatura.
+
+## Implementación jugable V1
+
+- La apertura ocupa `8.640 px` antes del prólogo existente.
+- El protagonista comienza sentado, se levanta con la primera dirección y rechaza el borde izquierdo sin morir.
+- La comunidad contiene tres NPC interactivos —cultivadora, técnico y vigía— y cuatro habitantes ambientales.
+- La comunidad cree vivir en una parte deteriorada de la Tierra; el cielo funciona, pero muestra costuras y proyectores.
+- Los compañeros son una exploradora veterana y un explorador joven que salieron por un movimiento capaz de abrir rutas selladas.
+- El vigía y el registro de salida comunican su partida y habilitan la esclusa oriental.
+- Las dos esclusas regulan presión y alternan automáticamente el casco.
+- El puente es contemplativo, no requiere saltos y termina en dos rastros humanos y una marca no humana.
+- Ataque y HUD permanecen bloqueados hasta inspeccionar la evidencia.
+- El audio es procedural, diegético y no utiliza música ni archivos externos.
+- El contenido posterior se desplaza mediante `routeOffsetX` y conserva su progresión previa.
+
+La duración objetivo es `2:45–3:15` por la ruta directa y hasta aproximadamente `3:45` hablando con todos. Sigue pendiente certificarla mediante cinco playtests externos.
 
 ## Conceptos visuales
 
-- [Precipicio occidental](concepts/opening/01-precipice.png)
+- [Precipicio occidental V2](concepts/opening/01-precipice-v2.png)
 - [Comunidad](concepts/opening/02-community.png)
 - [Puente oriental](concepts/opening/03-east-bridge.png)
 

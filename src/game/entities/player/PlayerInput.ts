@@ -8,6 +8,7 @@ export class PlayerInput
     private readonly alternateRight: Phaser.Input.Keyboard.Key;
     private readonly jump: Phaser.Input.Keyboard.Key;
     private readonly attack: Phaser.Input.Keyboard.Key;
+    private readonly interact: Phaser.Input.Keyboard.Key;
 
     constructor (scene: Scene)
     {
@@ -24,6 +25,7 @@ export class PlayerInput
         this.alternateRight = keyboard.addKey(Input.Keyboard.KeyCodes.RIGHT);
         this.jump = keyboard.addKey(Input.Keyboard.KeyCodes.SPACE);
         this.attack = keyboard.addKey(Input.Keyboard.KeyCodes.J);
+        this.interact = keyboard.addKey(Input.Keyboard.KeyCodes.E);
     }
 
     getMoveAxis (): number
@@ -52,5 +54,18 @@ export class PlayerInput
     isAttackJustPressed (): boolean
     {
         return Input.Keyboard.JustDown(this.attack);
+    }
+
+    isInteractJustPressed (): boolean
+    {
+        return Input.Keyboard.JustDown(this.interact);
+    }
+
+    get hasMovementInput (): boolean
+    {
+        return this.left.isDown
+            || this.alternateLeft.isDown
+            || this.right.isDown
+            || this.alternateRight.isDown;
     }
 }

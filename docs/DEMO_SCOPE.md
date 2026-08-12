@@ -61,7 +61,7 @@ Estas propuestas se validan en greybox y no son decisiones narrativas definitiva
 | G2 | Resuelto: derrota jugable inicial al seguir a la criatura hasta el guardián | Cierre del recorrido greybox |
 | G3 | Reformulado: el jugador ya ve humanos; la prueba del origen de la nave y su activación quedan fuera de la demo | Narrativa histórica futura |
 | G4 | Resuelto provisionalmente: golpe frontal, pulso de área, carga corta y supervivencia desactivada | Implementación y ajuste del jefe |
-| G8 | Definir compañeros, evidencia, NPC y duración real de la nueva apertura | Cierre de la apertura |
+| G8 | Validar con cinco partidas externas el ritmo y la duración real de la apertura ya implementada | Cierre definitivo del ajuste temporal de la apertura |
 
 La derrota inicial ocurre al comienzo y no equivale a una derrota forzada al final de la demo. El protagonista comete el error de seguir a la criatura desconocida; el guardián de vigilancia casi lo mata y la criatura lo rescata. La relación exacta entre este error, la búsqueda de la humanidad y la redención completa sigue abierta para el juego posterior.
 

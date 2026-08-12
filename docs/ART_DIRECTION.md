@@ -67,7 +67,7 @@ El manifiesto y los prompts de producción se encuentran en [ART_ASSET_MANIFEST.
 
 ## Conceptos de la nueva apertura
 
-- [Precipicio occidental](concepts/opening/01-precipice.png): silencio, vacío, equipo respiratorio y puerta hacia la comunidad.
+- [Precipicio occidental V2](concepts/opening/01-precipice-v2.png): pozo industrial cerrado, plataforma quebrada, silencio, vacío, equipo respiratorio y puerta hacia la comunidad.
 - [Comunidad](concepts/opening/02-community.png): refugio humano, vegetación, trabajo cotidiano y cielo proyectado.
 - [Puente oriental](concepts/opening/03-east-bridge.png): salida del hogar, arquitectura monumental y ausencia de los compañeros.
 

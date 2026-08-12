@@ -8,7 +8,23 @@ const PLAYER_ATTACK_COLOR = 0xe9efff;
 const PLAYER_HURT_COLOR = 0xf07878;
 const PLAYER_DEAD_COLOR = 0x4d3030;
 
-export type PlayerState = 'idle' | 'run' | 'jump' | 'fall' | 'attack' | 'hurt' | 'dead';
+export type PlayerState =
+    | 'seated'
+    | 'gettingUp'
+    | 'edgeRefusal'
+    | 'airlock'
+    | 'dialogue'
+    | 'idle'
+    | 'run'
+    | 'jump'
+    | 'fall'
+    | 'landing'
+    | 'attack'
+    | 'hurt'
+    | 'dead';
+
+export type PlayerControlMode = 'locked' | 'exploration' | 'dialogue' | 'airlock';
+export type PressureGearState = 'sealed' | 'open';
 
 export class Player extends GameObjects.Rectangle
 {
@@ -16,14 +32,17 @@ export class Player extends GameObjects.Rectangle
 
     private readonly playerInput: PlayerInput;
     private readonly attackHitboxValue: AttackHitbox;
-    private readonly visual: GameObjects.Image;
+    private readonly visual: GameObjects.Sprite;
     private lastGroundedAt = Number.NEGATIVE_INFINITY;
     private jumpBufferedUntil = Number.NEGATIVE_INFINITY;
     private attackEndsAt = Number.NEGATIVE_INFINITY;
     private nextAttackAt = Number.NEGATIVE_INFINITY;
     private hurtEndsAt = Number.NEGATIVE_INFINITY;
     private invulnerableUntil = Number.NEGATIVE_INFINITY;
+    private landingEndsAt = Number.NEGATIVE_INFINITY;
     private healthValue: number = COMBAT_TUNING.playerMaxHealth;
+    private controlModeValue: PlayerControlMode = 'exploration';
+    private combatEnabledValue = true;
 
     facing = 1;
     state: PlayerState = 'fall';
@@ -52,7 +71,7 @@ export class Player extends GameObjects.Rectangle
             .setCollideWorldBounds(true);
 
         this.setDepth(2).setAlpha(0);
-        this.visual = scene.add.image(x, y, 'player-explorer').setDepth(3);
+        this.visual = scene.add.sprite(x, y, 'player-explorer').setDepth(3);
         this.playerInput = new PlayerInput(scene);
         this.attackHitboxValue = new AttackHitbox(scene);
     }
@@ -64,6 +83,13 @@ export class Player extends GameObjects.Rectangle
 
         if (this.state === 'dead')
         {
+            return;
+        }
+
+        if (this.controlModeValue !== 'exploration')
+        {
+            this.body.setAccelerationX(0).setVelocityX(0);
+            this.updateContextualVisual();
             return;
         }
 
@@ -106,13 +132,13 @@ export class Player extends GameObjects.Rectangle
         this.tryJump(time);
         this.applyVariableJumpHeight();
 
-        if (this.playerInput.isAttackJustPressed())
+        if (this.combatEnabledValue && this.playerInput.isAttackJustPressed())
         {
             this.tryStartAttack(time);
             return;
         }
 
-        this.updateState(grounded);
+        this.updateState(grounded, time);
     }
 
     takeDamage (damage: DamagePayload, time: number): boolean
@@ -160,6 +186,74 @@ export class Player extends GameObjects.Rectangle
     get isDead (): boolean
     {
         return this.state === 'dead';
+    }
+
+    get controlMode (): PlayerControlMode
+    {
+        return this.controlModeValue;
+    }
+
+    get hasMovementInput (): boolean
+    {
+        return this.playerInput.hasMovementInput;
+    }
+
+    get isInteractJustPressed (): boolean
+    {
+        return this.playerInput.isInteractJustPressed();
+    }
+
+    setControlMode (mode: PlayerControlMode, state?: PlayerState): void
+    {
+        this.controlModeValue = mode;
+        this.attackHitboxValue.deactivate();
+        this.body.setAccelerationX(0).setVelocityX(0);
+
+        if (state !== undefined)
+        {
+            this.state = state;
+        }
+
+    }
+
+    setCombatEnabled (enabled: boolean): void
+    {
+        this.combatEnabledValue = enabled;
+        if (!enabled)
+        {
+            this.attackHitboxValue.deactivate();
+        }
+    }
+
+    setPressureGear (state: PressureGearState): void
+    {
+        void state;
+        if (this.controlModeValue === 'exploration')
+        {
+            this.updateContextualVisual();
+        }
+    }
+
+    resumeExploration (): void
+    {
+        this.body.setAllowGravity(true).setVelocityY(0);
+        this.controlModeValue = 'exploration';
+        this.state = 'idle';
+        this.updateContextualVisual();
+    }
+
+    beginAirlockTransit (): void
+    {
+        this.body.setAcceleration(0, 0).setVelocity(0, 0).setAllowGravity(false);
+        this.visual.setVisible(false);
+    }
+
+    completeAirlockTransit (x: number, y: number): void
+    {
+        this.setPosition(x, y);
+        this.body.updateFromGameObject();
+        this.body.setVelocity(0, 0).setAllowGravity(true);
+        this.visual.stop().setTexture('player-explorer').setVisible(true).clearTint();
     }
 
     forceDefeat (): void
@@ -219,6 +313,7 @@ export class Player extends GameObjects.Rectangle
         this.attackEndsAt = time + COMBAT_TUNING.attackDurationMs;
         this.nextAttackAt = time + COMBAT_TUNING.attackCooldownMs;
         this.body.setAccelerationX(0).setVelocityX(0);
+        this.visual.stop();
         this.attackHitboxValue.activate(
             this.x + (this.facing * COMBAT_TUNING.attackOffsetX),
             this.y + 4,
@@ -237,11 +332,23 @@ export class Player extends GameObjects.Rectangle
         this.body.setVelocityY(Math.max(this.body.velocity.y, PLAYER_TUNING.jumpCutVelocity));
     }
 
-    private updateState (grounded: boolean): void
+    private updateState (grounded: boolean, time: number): void
     {
         if (!grounded)
         {
             this.state = this.body.velocity.y < 0 ? 'jump' : 'fall';
+            return;
+        }
+
+        if ((this.state === 'jump' || this.state === 'fall') && time >= this.landingEndsAt)
+        {
+            this.state = 'landing';
+            this.landingEndsAt = time + 180;
+            return;
+        }
+
+        if (this.state === 'landing' && time < this.landingEndsAt)
+        {
             return;
         }
 
@@ -266,9 +373,19 @@ export class Player extends GameObjects.Rectangle
             .setPosition(Math.round(this.x), Math.round(this.y))
             .setFlipX(this.facing < 0);
 
+        if (this.controlModeValue === 'exploration' && this.state !== 'attack' && this.state !== 'hurt')
+        {
+            this.updateContextualVisual();
+        }
+
         if (this.state === 'hurt')
         {
             this.updateInvulnerabilityVisual(time);
         }
+    }
+
+    private updateContextualVisual (): void
+    {
+        // El explorador conserva el sprite pixel art original durante la apertura.
     }
 }

@@ -1,4 +1,7 @@
 export type DemoBeat =
+    | 'opening'
+    | 'community'
+    | 'bridge'
     | 'prologue'
     | 'entry'
     | 'danger'
@@ -16,6 +19,9 @@ export interface CheckpointSnapshot
 }
 
 const DEMO_BEATS: readonly DemoBeat[] = [
+    'opening',
+    'community',
+    'bridge',
     'prologue',
     'entry',
     'danger',

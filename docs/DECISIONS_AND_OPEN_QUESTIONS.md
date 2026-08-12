@@ -48,6 +48,12 @@
 - Sus compañeros ya partieron cuando llega al punto de encuentro.
 - Después del puente, la búsqueda de los compañeros conduce al encuentro con la criatura y posteriormente con el guardián.
 - El primer bloque, hasta el puente, no requiere combate, enemigos ni criatura.
+- La comunidad tiene tres NPC interactivos y cuatro habitantes ambientales.
+- Los compañeros son una exploradora veterana y un explorador joven que salieron por movimiento capaz de abrir rutas selladas.
+- La comunidad cree vivir en la Tierra y su cielo artificial funciona con costuras y proyectores visibles.
+- El puente es contemplativo y termina con dos rastros humanos y una marca no humana.
+- La apertura usa diálogo lineal breve, sin nombres propios, voz ni decisiones.
+- El audio de este tramo es procedural y exclusivamente diegético.
 
 ## Propuestas provisionales
 
@@ -73,13 +79,8 @@ Estas propuestas se validan en juego y pueden cambiar sin alterar la visión del
 
 ### Comunidad, compañeros y apertura
 
-- Nombre, cultura y creencias de la comunidad del protagonista.
-- Cantidad e identidad de los compañeros y su relación con el protagonista.
-- Por qué se marcharon antes y qué evidencia dejaron.
-- Diseño exacto del equipo respiratorio y las esclusas.
-- Cantidad y contenido de los NPC interactivos.
-- Si el cielo artificial presenta fallos visibles o funciona perfectamente.
-- Si el puente incluye un salto básico o es completamente contemplativo.
+- Nombre definitivo de la comunidad.
+- Nombre y relación personal exacta de los dos compañeros con el protagonista.
 - Momento exacto de aparición de la criatura después del puente.
 - Qué contenido debe recortarse si la nueva apertura supera el presupuesto de 15 minutos.
 
@@ -126,7 +127,7 @@ Estas propuestas se validan en juego y pueden cambiar sin alterar la visión del
 | G5 | Paleta, tile size y siluetas | Producción de arte |
 | G6 | Estrategia y licencias de audio/voz | Audio final |
 | G7 | Aprobación de una dependencia de testing cuando exista lógica pura valiosa | Testing automatizado |
-| G8 | Compañeros, evidencia, NPC y duración medida de la apertura | Cierre de la apertura |
+| G8 | Resuelto en contenido; pendiente medir duración con cinco playtests externos | Validación final de ritmo |
 
 ## Regla de decisión
 
