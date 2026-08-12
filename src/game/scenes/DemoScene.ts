@@ -63,11 +63,11 @@ export class DemoScene extends Scene
     private bossHealthFill!: GameObjects.Rectangle;
     private debugKey!: Phaser.Input.Keyboard.Key;
     private prologueGate: GameObjects.Rectangle | undefined;
-    private prologueGateVisual: GameObjects.Image | undefined;
+    private prologueGateVisual: GameObjects.Rectangle | undefined;
     private arenaGate!: GameObjects.Rectangle;
     private arenaExitGate!: GameObjects.Rectangle;
-    private arenaGateVisual!: GameObjects.Image;
-    private arenaExitGateVisual!: GameObjects.Image;
+    private arenaGateVisual!: GameObjects.Rectangle;
+    private arenaExitGateVisual!: GameObjects.Rectangle;
     private activeCheckpoint: CheckpointSnapshot | undefined;
     private escapedPrologue = false;
     private prologueGateOpened = false;
@@ -106,7 +106,6 @@ export class DemoScene extends Scene
     {
         this.cameras.main.setBackgroundColor('#08090c');
         this.physics.world.setBounds(0, 0, GREYBOX_WORLD.width, GREYBOX_WORLD.height);
-        this.createOpeningAnimations();
         this.createBackgrounds();
         this.platforms = GREYBOX_PLATFORMS.map((platform) => this.createPlatform(platform));
         if (!this.openingComplete)
@@ -275,11 +274,7 @@ export class DemoScene extends Scene
     {
         const guardian = GREYBOX_WORLD.guardianEncounter;
 
-        this.add.image(
-            guardian.x,
-            guardian.y,
-            'boss-vigilance-guardian'
-        ).setDepth(0).setAlpha(0.24).setTint(0x6c5155);
+        this.add.rectangle(guardian.x, guardian.y, 140, 180, 0x6c5155, 0.24).setDepth(0);
 
         for (const x of [4000, 4300, 4600, 4900, 5200])
         {
@@ -297,7 +292,7 @@ export class DemoScene extends Scene
 
         const checkpoint = GREYBOX_WORLD.checkpoint;
 
-        this.add.image(checkpoint.x, checkpoint.y, 'environment-checkpoint').setDepth(1);
+        this.add.rectangle(checkpoint.x, checkpoint.y, 28, 108, 0x88a0a8).setDepth(1);
     }
 
     private createBackgrounds (): void
@@ -305,28 +300,14 @@ export class DemoScene extends Scene
         if (!this.openingComplete)
         {
             this.createStablePrecipiceBackdrop();
-            for (let x = 1600; x <= 5440; x += 640)
-            {
-                this.add.image(x, 520, 'opening-background-community')
-                    .setDepth(-5)
-                    .setFlipX(Math.floor(x / 640) % 2 === 0);
-            }
-            for (let x = 6080; x <= 8640; x += 640)
-            {
-                this.add.image(x, 520, 'opening-background-bridge')
-                    .setDepth(-5)
-                    .setFlipX(Math.floor(x / 640) % 2 === 0);
-            }
+            this.add.rectangle(3520, 360, 3840, 720, 0x15191c).setDepth(-6);
+            this.add.rectangle(7360, 360, 2560, 720, 0x0f1419).setDepth(-6);
             this.createOpeningAtmosphere();
         }
 
-        for (let x = OPENING_WORLD.routeOffsetX + 320; x <= OPENING_WORLD.routeOffsetX + 5440; x += 640)
-        {
-            this.add.image(x, 520, 'background-access').setDepth(-3);
-        }
-
-        this.add.image(GREYBOX_WORLD.arena.x, 520, 'background-arena').setDepth(-3);
-        this.add.image(GREYBOX_WORLD.revelation.x, 520, 'background-reveal').setDepth(-3);
+        this.add.rectangle(OPENING_WORLD.routeOffsetX + 2880, 360, 5760, 720, 0x10151a).setDepth(-6);
+        this.add.rectangle(GREYBOX_WORLD.arena.x, 360, 900, 720, 0x171a1e).setDepth(-5);
+        this.add.rectangle(GREYBOX_WORLD.revelation.x, 360, 900, 720, 0x0d1116).setDepth(-5);
     }
 
     /**
@@ -378,35 +359,6 @@ export class DemoScene extends Scene
         }
     }
 
-    private createOpeningAnimations (): void
-    {
-        const create = (key: string, start: number, end: number, frameRate: number, repeat = -1): void => {
-            if (!this.anims.exists(key))
-            {
-                this.anims.create({
-                    key,
-                    frames: this.anims.generateFrameNumbers('opening-characters', { start, end }),
-                    frameRate,
-                    repeat
-                });
-            }
-        };
-
-        create('opening-npc-cultivator', 80, 83, 3);
-        create('opening-npc-technician', 84, 87, 3);
-        create('opening-npc-watcher', 88, 91, 3);
-
-        if (!this.anims.exists('opening-vapor'))
-        {
-            this.anims.create({
-                key: 'opening-vapor',
-                frames: this.anims.generateFrameNumbers('opening-pressure-vapor', { start: 0, end: 5 }),
-                frameRate: 8,
-                repeat: -1
-            });
-        }
-    }
-
     private createOpening (): void
     {
         this.openingSequence = new OpeningSequenceController((beat) => {
@@ -442,7 +394,7 @@ export class DemoScene extends Scene
         );
         this.openingNpcs = OPENING_NPCS.map((npc) => new CommunityNpc(this, npc.id, npc.x, npc.y));
         OPENING_AMBIENT_NPCS.forEach((npc, index) => {
-            const sprite = this.add.sprite(npc.x, npc.y, 'opening-characters', npc.frame).setDepth(4);
+            const sprite = this.add.rectangle(npc.x, npc.y, 26, 44, 0x687178).setDepth(4);
             this.tweens.add({
                 targets: sprite,
                 y: npc.y - 1,
@@ -451,7 +403,7 @@ export class DemoScene extends Scene
                 repeat: -1
             });
         });
-        this.add.image(OPENING_WORLD.evidenceX, 584, 'opening-trail-evidence').setDepth(5);
+        this.add.rectangle(OPENING_WORLD.evidenceX, 584, 64, 10, 0xa3adb2).setDepth(5);
         this.interactionPrompt = this.add.text(OPENING_WORLD.evidenceX, 526, 'E', {
             color: '#d5e5df',
             backgroundColor: '#111a20',
@@ -463,9 +415,8 @@ export class DemoScene extends Scene
 
     private createOpeningPlatform (platform: OpeningPlatform): GameObjects.Rectangle
     {
-        this.add.tileSprite(platform.x, platform.y - (platform.height / 2) + 12, platform.width, 24, 'environment-catwalk')
-            .setDepth(2)
-            .setTint(platform.surface === 'community' ? 0x8b8f72 : 0x65727c);
+        this.add.rectangle(platform.x, platform.y - (platform.height / 2) + 12, platform.width, 24,
+            platform.surface === 'community' ? 0x8b8f72 : 0x65727c).setDepth(2);
         const collider = this.add.rectangle(platform.x, platform.y, platform.width, platform.height, 0, 0);
         this.physics.add.existing(collider, true);
         return collider;
@@ -483,11 +434,7 @@ export class DemoScene extends Scene
             0x000000,
             0
         ).setDepth(2);
-        this.prologueGateVisual = this.add.image(
-            gate.x,
-            gate.y,
-            'environment-security-gate'
-        ).setDepth(2);
+        this.prologueGateVisual = this.add.rectangle(gate.x, gate.y, 32, gate.height, 0x69737a).setDepth(2);
         this.physics.add.existing(this.prologueGate, true);
     }
 
@@ -499,13 +446,10 @@ export class DemoScene extends Scene
         this.arenaExitGateVisual = this.createArenaGateVisual(GREYBOX_WORLD.arenaExitGate.x);
     }
 
-    private createArenaGateVisual (x: number): GameObjects.Image
+    private createArenaGateVisual (x: number): GameObjects.Rectangle
     {
-        return this.add.image(
-            x,
-            GREYBOX_WORLD.arenaGate.y,
-            'environment-security-gate'
-        ).setDepth(2).setVisible(false);
+        return this.add.rectangle(x, GREYBOX_WORLD.arenaGate.y, 32, GUARDIAN_TUNING.arenaGateHeight, 0x69737a)
+            .setDepth(2).setVisible(false);
     }
 
     private createArenaGate (x: number): GameObjects.Rectangle
@@ -588,6 +532,7 @@ export class DemoScene extends Scene
         if (this.openingSequence.currentBeat === 'seated' && this.player.hasMovementInput)
         {
             this.openingSequence.reach('westExterior');
+            this.player.setControlMode('locked', 'gettingUp');
             this.time.delayedCall(980, () => this.player.resumeExploration());
             return;
         }
@@ -1009,13 +954,7 @@ export class DemoScene extends Scene
             platform.height,
             0x0b1016
         ).setDepth(0);
-        this.add.tileSprite(
-            platform.x,
-            topY,
-            platform.width,
-            24,
-            'environment-catwalk'
-        ).setDepth(1);
+        this.add.rectangle(platform.x, topY, platform.width, 24, 0x65727c).setDepth(1);
 
         const rectangle = this.add.rectangle(
             platform.x,

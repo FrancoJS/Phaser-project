@@ -7,6 +7,21 @@ import { PlayerInput } from './PlayerInput';
 const PLAYER_ATTACK_COLOR = 0xe9efff;
 const PLAYER_HURT_COLOR = 0xf07878;
 const PLAYER_DEAD_COLOR = 0x4d3030;
+const PLAYER_TEXTURE = 'player-protagonist-v2';
+
+const PLAYER_ANIMATIONS = {
+    sit: { frames: [0], frameRate: 1, repeat: -1 },
+    standUp: { frames: [1, 2, 3, 4, 5], frameRate: 7, repeat: 0 },
+    idle: { frames: [8, 9, 10, 11], frameRate: 4, repeat: -1 },
+    walk: { frames: [16, 17, 18, 19, 20, 21, 22, 23], frameRate: 10, repeat: -1 },
+    run: { frames: [24, 25, 26, 27, 28, 29, 30, 31], frameRate: 14, repeat: -1 },
+    jump: { frames: [32, 33, 34], frameRate: 8, repeat: 0 },
+    fall: { frames: [35, 36], frameRate: 6, repeat: -1 },
+    land: { frames: [37, 38, 39], frameRate: 12, repeat: 0 },
+    interact: { frames: [40, 41, 42, 43], frameRate: 6, repeat: -1 }
+} as const;
+
+type PlayerAnimation = keyof typeof PLAYER_ANIMATIONS;
 
 export type PlayerState =
     | 'seated'
@@ -71,7 +86,10 @@ export class Player extends GameObjects.Rectangle
             .setCollideWorldBounds(true);
 
         this.setDepth(2).setAlpha(0);
-        this.visual = scene.add.sprite(x, y, 'player-explorer').setDepth(3);
+        this.createAnimations(scene);
+        this.visual = scene.add.sprite(x, y, PLAYER_TEXTURE, 8)
+            .setOrigin(0.5, 1)
+            .setDepth(3);
         this.playerInput = new PlayerInput(scene);
         this.attackHitboxValue = new AttackHitbox(scene);
     }
@@ -253,7 +271,7 @@ export class Player extends GameObjects.Rectangle
         this.setPosition(x, y);
         this.body.updateFromGameObject();
         this.body.setVelocity(0, 0).setAllowGravity(true);
-        this.visual.stop().setTexture('player-explorer').setVisible(true).clearTint();
+        this.visual.setVisible(true).setTexture(PLAYER_TEXTURE).clearTint();
     }
 
     forceDefeat (): void
@@ -313,13 +331,12 @@ export class Player extends GameObjects.Rectangle
         this.attackEndsAt = time + COMBAT_TUNING.attackDurationMs;
         this.nextAttackAt = time + COMBAT_TUNING.attackCooldownMs;
         this.body.setAccelerationX(0).setVelocityX(0);
-        this.visual.stop();
+        this.visual.setTint(PLAYER_ATTACK_COLOR);
         this.attackHitboxValue.activate(
             this.x + (this.facing * COMBAT_TUNING.attackOffsetX),
             this.y + 4,
             time
         );
-        this.visual.setTint(PLAYER_ATTACK_COLOR);
     }
 
     private applyVariableJumpHeight (): void
@@ -370,7 +387,7 @@ export class Player extends GameObjects.Rectangle
     private updateVisual (time: number): void
     {
         this.visual
-            .setPosition(Math.round(this.x), Math.round(this.y))
+            .setPosition(Math.round(this.x), Math.round(this.body.bottom))
             .setFlipX(this.facing < 0);
 
         if (this.controlModeValue === 'exploration' && this.state !== 'attack' && this.state !== 'hurt')
@@ -386,6 +403,77 @@ export class Player extends GameObjects.Rectangle
 
     private updateContextualVisual (): void
     {
-        // El explorador conserva el sprite pixel art original durante la apertura.
+        if (this.controlModeValue === 'dialogue')
+        {
+            this.playAnimation('interact');
+            return;
+        }
+
+        if (this.state === 'seated')
+        {
+            this.playAnimation('sit');
+            return;
+        }
+
+        if (this.state === 'gettingUp')
+        {
+            this.playAnimation('standUp');
+            return;
+        }
+
+        if (this.state === 'jump')
+        {
+            this.playAnimation('jump');
+            return;
+        }
+
+        if (this.state === 'fall')
+        {
+            this.playAnimation('fall');
+            return;
+        }
+
+        if (this.state === 'landing')
+        {
+            this.playAnimation('land');
+            return;
+        }
+
+        if (this.state === 'run')
+        {
+            const animation: PlayerAnimation = Math.abs(this.body.velocity.x) >= 112 ? 'run' : 'walk';
+
+            this.playAnimation(animation);
+            return;
+        }
+
+        this.playAnimation('idle');
+    }
+
+    private createAnimations (scene: Scene): void
+    {
+        Object.entries(PLAYER_ANIMATIONS).forEach(([name, definition]) => {
+            const key = `player-${name}`;
+
+            if (!scene.anims.exists(key))
+            {
+                scene.anims.create({
+                    key,
+                    frames: definition.frames.map((frame) => ({ key: PLAYER_TEXTURE, frame })),
+                    frameRate: definition.frameRate,
+                    repeat: definition.repeat
+                });
+            }
+        });
+    }
+
+    private playAnimation (animation: PlayerAnimation): void
+    {
+        const key = `player-${animation}`;
+
+        if (this.visual.anims.currentAnim?.key !== key)
+        {
+            this.visual.play(key);
+        }
     }
 }

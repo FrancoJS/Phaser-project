@@ -27,7 +27,7 @@ export class VigilanceGuardian extends GameObjects.Rectangle
 {
     declare body: Phaser.Physics.Arcade.Body;
 
-    private readonly visual: GameObjects.Image;
+    private readonly visual: GameObjects.Rectangle;
     private readonly strikeZoneValue: GuardianAttackZone;
     private readonly pulseZoneValue: GuardianAttackZone;
     private readonly chargeZoneValue: GuardianAttackZone;
@@ -62,7 +62,7 @@ export class VigilanceGuardian extends GameObjects.Rectangle
             .setMaxVelocity(GUARDIAN_TUNING.chargeSpeed, 700);
         this.body.enable = false;
         this.setDepth(2).setAlpha(0);
-        this.visual = scene.add.image(x, y, 'boss-vigilance-guardian')
+        this.visual = scene.add.rectangle(x, y, GUARDIAN_TUNING.visualWidth, GUARDIAN_TUNING.visualHeight, GUARDIAN_DORMANT_COLOR)
             .setDepth(3)
             .setAlpha(0.42);
         this.strikeZoneValue = new GuardianAttackZone(
@@ -261,7 +261,7 @@ export class VigilanceGuardian extends GameObjects.Rectangle
             this.body.enable = false;
             this.body.setVelocity(0, 0);
             this.setFillStyle(GUARDIAN_DISABLED_COLOR);
-            this.visual.setTint(GUARDIAN_DISABLED_COLOR).setAlpha(0.58);
+            this.visual.setFillStyle(GUARDIAN_DISABLED_COLOR).setAlpha(0.58);
             return true;
         }
 
@@ -382,20 +382,19 @@ export class VigilanceGuardian extends GameObjects.Rectangle
     private updateVisual (): void
     {
         this.visual
-            .setPosition(Math.round(this.x), Math.round(this.y))
-            .setFlipX(this.facing > 0);
+            .setPosition(Math.round(this.x), Math.round(this.y));
 
         if (this.state === 'dormant')
         {
-            this.visual.clearTint().setAlpha(0.42);
+            this.visual.setFillStyle(GUARDIAN_DORMANT_COLOR).setAlpha(0.42);
         }
         else if (this.state === 'disabled')
         {
-            this.visual.setTint(GUARDIAN_DISABLED_COLOR).setAlpha(0.58);
+            this.visual.setFillStyle(GUARDIAN_DISABLED_COLOR).setAlpha(0.58);
         }
         else if (this.state === 'hit')
         {
-            this.visual.setTint(GUARDIAN_HIT_COLOR).setAlpha(1);
+            this.visual.setFillStyle(GUARDIAN_HIT_COLOR).setAlpha(1);
         }
         else if (
             this.state === 'strikeWindup'
@@ -403,11 +402,11 @@ export class VigilanceGuardian extends GameObjects.Rectangle
             || this.state === 'chargeWindup'
         )
         {
-            this.visual.setTint(GUARDIAN_WINDUP_COLOR).setAlpha(1);
+            this.visual.setFillStyle(GUARDIAN_WINDUP_COLOR).setAlpha(1);
         }
         else
         {
-            this.visual.clearTint().setAlpha(1);
+            this.visual.setFillStyle(GUARDIAN_ACTIVE_COLOR).setAlpha(1);
         }
     }
 }

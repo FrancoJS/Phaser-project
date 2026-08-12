@@ -1,74 +1,40 @@
-Dirección artística
+# Dirección artística
 
-## Propósito
+## Estado actual
 
-La demo debe comunicar ciencia ficción industrial, horror cósmico, decadencia y escala monumental. El contraste entre carne, metal, ruina, maquinaria activa, oscuridad y luces lejanas debe sostener la narrativa ambiental.
+La dirección conceptual del proyecto se conserva: ciencia ficción industrial, horror cósmico, megastructuras, biomecánica, escala extrema, decadencia y belleza. La comunidad humana debe contrastar conceptualmente con el exterior hostil y el pixel art sigue siendo la dirección final prevista.
 
-No se producirá arte final antes de validar control, cámara, escala y recorrido en greybox.
+La ejecución visual integrada V1 está obsoleta y fue retirada del runtime. La demo vuelve a greybox neutral para conservar y validar movimiento, cámara, recorrido, combate y narrativa ambiental sin fijar una nueva interpretación visual.
 
-## Decisiones tomadas
+No están definidos todavía la paleta, tileset, arquitectura definitiva, diseño del protagonista, NPC, enemigos, guardián, iluminación, tamaño de módulos ni efectos finales.
 
-- El proyecto utiliza pixel art.
-- La vista es lateral y el protagonista debe sentirse pequeño frente al mundo.
-- La identidad visual combina megastructuras industriales, horror cósmico y biomecánica.
-- Los exteriores deben incluir espacios liminales, construcciones absurdas y estructuras gigantes difíciles de reconocer como obras humanas.
-- La comunidad del protagonista contrasta con el exterior mediante vegetación, actividad cotidiana y un cielo artificial visible dentro de un espacio cerrado.
-- La demo debe mostrar belleza dentro de la decadencia, sin convertir el escenario en una masa visual uniforme.
-- Las referencias se usan para cualidades abstractas y no para copiar personajes, iconografía, paletas, escenarios, composiciones ni assets.
+## Principios que se conservan
+
+- La cámara es lateral y el protagonista debe sentirse pequeño frente al mundo.
+- La dirección final será pixel art, pero no se producirá arte final antes de validar su función en juego.
+- Las referencias se usan para cualidades abstractas; no se copian personajes, iconografía, composiciones, escenarios ni assets.
 - Krita se utilizará para bocetos y mockups; Aseprite para sprites y animaciones cuando corresponda.
 
-## Propuestas provisionales
+## Nuevo flujo de producción visual
 
-- Resolución lógica: `640×360`.
-- Representación visual provisional del protagonista: entre `32×48` y `40×56 px`.
-- Collider provisional: aproximadamente `22×40 px`, más estrecho que el sprite.
-- Debe existir una separación legible entre fondo, plano jugable y elementos de gran escala.
-- La cámara debe permitir leer plataformas y, al mismo tiempo, reservar espacio para la arquitectura monumental.
+La nueva etapa seguirá este orden:
 
-Los valores de escala no son finales y deben validarse con greybox, cámara, distancias de salto y legibilidad real a `640×360`.
+**concepto aprobado → análisis de composición → separación por profundidad → definición de módulos/assets → producción → integración Phaser → animación ambiental → validación en juego**
 
-## Validación visual V1
+No se usará el flujo **prompt → imagen completa 640×360 → background de Phaser**.
 
-Después de la Fase 1 se creará un mockup estático en Krita o Aseprite. No será arte final ni una producción de tilesets.
+Las imágenes de concepto no son assets jugables por defecto. Su propósito es definir composición, arquitectura, escala, iluminación, atmósfera, materiales y lenguaje visual. Un concepto solo puede integrarse directamente si se decide explícitamente después de analizar su función jugable.
 
-El mockup debe incluir:
+Los escenarios jugables deben diseñarse pensando en profundidad y composición lateral. Cuando corresponda, deben poder separarse conceptualmente en fondo lejano, arquitectura intermedia, plano jugable y foreground. El número concreto de capas y sus factores de parallax se decidirán por escena y no deben inventarse durante este reset.
 
-- Lienzo de `640×360`.
-- Protagonista provisional en las dos escalas candidatas.
-- Plataforma jugable.
-- Estructura industrial monumental.
-- Puerta u otro elemento de escala extrema.
-- Fondo separado del plano jugable.
-- Prueba de silueta, contraste y cantidad de escenario visible.
+Ninguna ilustración panorámica generada debe convertirse automáticamente en un único fondo estático que contenga toda la escena jugable.
 
-El resultado documentará ajustes propuestos para escala visual, collider, cámara o distancias. La validación es no bloqueante para el prototipo de combate, pero informa el gate G1 antes de la producción artística.
+## Greybox actual
 
-## Preguntas abiertas y gates
+La resolución lógica provisional se mantiene en `640×360`. Los colliders, plataformas y elementos interactivos conservan sus dimensiones y posiciones actuales, pero se muestran mediante primitivas Phaser de color neutro. Estas representaciones no son propuestas artísticas ni assets de producción.
 
-| Gate | Decisión pendiente | Bloquea |
-|---|---|---|
-| G1 | Resuelto para V1: representación `36×52`, collider `22×40`, cámara y composición validados en `640×360` | Revisión antes de animación final |
-| G5 | Resuelto para V1: paleta y siluetas aprobadas a partir del mockup; no se adopta todavía un tileset global | Producción de animaciones y variantes |
+## Próxima fase
 
-## Producción visual V1 integrada
+La primera producción visual futura cubrirá el tramo desde el precipicio occidental hasta el puente oriental únicamente después de recibir conceptos aprobados. Hasta entonces, ese tramo permanece en greybox funcional.
 
-- Paleta: negro azulado, acero frío, óxido contenido y rojo apagado para vigilancia.
-- El verde menta pálido queda reservado para la criatura y tecnología protectora.
-- Protagonista estático de `36×52 px`; su herramienta visual sigue siendo provisional y no decide el arma definitiva.
-- Enemigo fusionado de `46×64 px` y guardián de `140×180 px`.
-- Fondos diferenciados para acceso, cámara del guardián y revelación final.
-- Plataformas, puertas, señal de peligro y checkpoint reemplazan sus representaciones de greybox.
-- Los colliders y distancias de gameplay no fueron modificados por la integración artística.
-
-Los sprites V1 son ilustraciones estáticas con volteo, tint y feedback de estado. Siguen pendientes los frames de idle, carrera, salto, ataque, daño y ataques del guardián antes de considerar terminada la animación de producción.
-
-El manifiesto y los prompts de producción se encuentran en [ART_ASSET_MANIFEST.md](ART_ASSET_MANIFEST.md).
-
-
-## Conceptos de la nueva apertura
-
-- [Precipicio occidental V2](concepts/opening/01-precipice-v2.png): pozo industrial cerrado, plataforma quebrada, silencio, vacío, equipo respiratorio y puerta hacia la comunidad.
-- [Comunidad](concepts/opening/02-community.png): refugio humano, vegetación, trabajo cotidiano y cielo proyectado.
-- [Puente oriental](concepts/opening/03-east-bridge.png): salida del hogar, arquitectura monumental y ausencia de los compañeros.
-
-Estas imágenes validan contraste, composición y atmósfera. No son fondos finales ni deben integrarse directamente en Phaser sin una adaptación jugable y una revisión a `640×360`.
+Los conceptos en `docs/concepts/opening/` y los mockups en `docs/mockups/` se conservan como documentación histórica y de referencia; no están cargados por Phaser ni constituyen una aprobación para producción V2.

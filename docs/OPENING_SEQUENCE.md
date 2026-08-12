@@ -78,11 +78,11 @@ La apertura puede consumir entre tres y cuatro minutos. Este valor es un presupu
 - Nombre definitivo de la comunidad.
 - Momento y forma exactos de la primera aparición de la criatura.
 
-## Implementación jugable V1
+## Implementación jugable actual
 
 - La apertura ocupa `8.640 px` antes del prólogo existente.
 - El protagonista comienza sentado, se levanta con la primera dirección y rechaza el borde izquierdo sin morir.
-- La comunidad contiene tres NPC interactivos —cultivadora, técnico y vigía— y cuatro habitantes ambientales.
+- La comunidad contiene tres NPC interactivos —cultivadora, técnico y vigía— y cuatro habitantes ambientales, representados de forma neutral durante el reset.
 - La comunidad cree vivir en una parte deteriorada de la Tierra; el cielo funciona, pero muestra costuras y proyectores.
 - Los compañeros son una exploradora veterana y un explorador joven que salieron por un movimiento capaz de abrir rutas selladas.
 - El vigía y el registro de salida comunican su partida y habilitan la esclusa oriental.
@@ -94,10 +94,10 @@ La apertura puede consumir entre tres y cuatro minutos. Este valor es un presupu
 
 La duración objetivo es `2:45–3:15` por la ruta directa y hasta aproximadamente `3:45` hablando con todos. Sigue pendiente certificarla mediante cinco playtests externos.
 
-## Conceptos visuales
+## Conceptos visuales históricos
 
 - [Precipicio occidental V2](concepts/opening/01-precipice-v2.png)
 - [Comunidad](concepts/opening/02-community.png)
 - [Puente oriental](concepts/opening/03-east-bridge.png)
 
-Son imágenes de concepto, no fondos definitivos ni assets cargados por Phaser.
+Son imágenes de concepto, no fondos definitivos ni assets cargados por Phaser. Tras el reset artístico no definen automáticamente la producción V2.

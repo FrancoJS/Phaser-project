@@ -234,65 +234,37 @@ Fase 7 — Exploración visual
 
 Objetivo
 
-Definir la identidad artística antes de producir todos los assets.
+Iniciar nuevamente la dirección visual desde conceptos aprobados, sin reutilizar la ejecución V1 retirada.
 
 Tareas
 
-En Krita o Aseprite:
+Recibir y aprobar conceptos por tramo.
 
-Precipicio occidental.
+Analizar composición y función jugable antes de separar planos.
 
-Comunidad con cielo artificial.
+Definir módulos y assets solo después del análisis.
 
-Puente oriental.
-
-Protagonista provisional.
-
-Primera sala industrial.
-
-Enemigo.
-
-Guardián.
-
-Puerta y revelación monumental.
-
-Paleta, mockup y primer prop de validación.
+No fijar paleta, capas, parallax, tileset, siluetas ni iluminación sin conceptos aprobados.
 
 Resultado verificable
 
-Existe una pantalla representativa que comunica la dirección artística.
+Existe un concepto aprobado y un análisis de composición que permite planificar assets sin integrar ilustraciones completas directamente.
 
 Fase 8 — Producción de arte
 
 Objetivo
 
-Reemplazar gradualmente el greybox.
+Producir e integrar gradualmente assets V2 a partir de conceptos aprobados.
 
 Orden
 
-Protagonista.
+Por cada escena: separación por profundidad, módulos, producción, integración Phaser, animación ambiental y validación en juego.
 
-Plataformas y colisiones visibles.
-
-Primera sala.
-
-Enemigo.
-
-Comunidad, criatura y guardián.
-
-Efectos.
-
-Jefe.
-
-Puerta.
-
-Megaciudad.
-
-UI.
+El orden concreto se decidirá tras aprobar los conceptos; no se deriva de la ejecución V1 retirada.
 
 Resultado verificable
 
-La demo mantiene gameplay estable mientras el arte temporal disminuye.
+La demo mantiene gameplay estable mientras los placeholders se reemplazan solo por assets V2 validados en juego.
 
 Fase 9 — Audio y atmósfera
 

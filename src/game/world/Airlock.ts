@@ -13,7 +13,7 @@ export type AirlockState =
 export class Airlock
 {
     private readonly prompt: GameObjects.Text;
-    private readonly exteriorDoor: GameObjects.Image;
+    private readonly exteriorDoor: GameObjects.Rectangle;
     private stateValue: AirlockState = 'idle';
 
     constructor (
@@ -29,10 +29,9 @@ export class Airlock
     {
         // Puerta estática en el mundo: el traslado ocurre en una capa fija para
         // que la cámara y la física nunca expongan huecos entre escenarios.
-        this.exteriorDoor = scene.add.image(outerDoorX, y - 38, 'environment-security-gate')
-            .setDepth(6)
-            .setScale(1.45);
-        scene.add.image(panelX, y + 34, 'opening-interaction-panel').setDepth(7);
+        this.exteriorDoor = scene.add.rectangle(outerDoorX, y - 38, 46, 160, 0x6d7378)
+            .setDepth(6);
+        scene.add.rectangle(panelX, y + 34, 20, 20, 0x8a9298).setDepth(7);
         this.prompt = scene.add.text(panelX, y - 60, 'E', {
             color: '#d5e5df',
             backgroundColor: '#111a20',
@@ -72,7 +71,7 @@ export class Airlock
         });
         this.scene.time.delayedCall(1050, () => {
             this.stateValue = 'pressurizing';
-            transition.vapor.setVisible(true).play('opening-vapor');
+            transition.vapor.setVisible(true);
             this.scene.tweens.add({
                 targets: transition.pressureLight,
                 alpha: 0.2,
@@ -113,29 +112,27 @@ export class Airlock
 
     private createTransitionVisual (): {
         backdrop: GameObjects.Rectangle;
-        chamber: GameObjects.Image;
+        chamber: GameObjects.Rectangle;
         pressureLight: GameObjects.Rectangle;
-        vapor: GameObjects.Sprite;
-        explorer: GameObjects.Image;
+        vapor: GameObjects.Rectangle;
+        explorer: GameObjects.Rectangle;
         destroy: () => void;
     }
     {
         const backdrop = this.scene.add.rectangle(320, 180, 640, 360, 0x05080b, 0)
             .setScrollFactor(0)
             .setDepth(100);
-        const chamber = this.scene.add.image(320, 180, 'opening-airlock-chamber')
-            .setDisplaySize(640, 360)
+        const chamber = this.scene.add.rectangle(320, 180, 640, 360, 0x22282d)
             .setScrollFactor(0)
             .setDepth(101);
         const pressureLight = this.scene.add.rectangle(320, 190, 520, 176, 0x9ac5d0, 0)
             .setScrollFactor(0)
             .setDepth(102);
-        const vapor = this.scene.add.sprite(320, 162, 'opening-pressure-vapor', 0)
+        const vapor = this.scene.add.rectangle(320, 162, 240, 80, 0xa6b0b6, 0.18)
             .setScrollFactor(0)
             .setDepth(103)
-            .setScale(1.8)
             .setVisible(false);
-        const explorer = this.scene.add.image(232, 278, 'player-explorer')
+        const explorer = this.scene.add.rectangle(232, 278, 36, 52, 0xc8d0d9)
             .setScrollFactor(0)
             .setDepth(104);
 

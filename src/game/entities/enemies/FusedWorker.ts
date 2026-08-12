@@ -14,7 +14,7 @@ export class FusedWorker extends GameObjects.Rectangle
 {
     declare body: Phaser.Physics.Arcade.Body;
 
-    private readonly visual: GameObjects.Image;
+    private readonly visual: GameObjects.Rectangle;
     private readonly strikeHitboxValue: FusedWorkerStrike;
     private healthValue: number = FUSED_WORKER_TUNING.maxHealth;
     private stateEndsAt = Number.NEGATIVE_INFINITY;
@@ -44,7 +44,7 @@ export class FusedWorker extends GameObjects.Rectangle
             )
             .setMaxVelocity(FUSED_WORKER_TUNING.lungeSpeed, 700);
         this.setDepth(2).setAlpha(0);
-        this.visual = scene.add.image(x, y, 'enemy-fused-worker').setDepth(3);
+        this.visual = scene.add.rectangle(x, y, FUSED_WORKER_TUNING.visualWidth, FUSED_WORKER_TUNING.visualHeight, WORKER_DORMANT_COLOR).setDepth(3);
         this.strikeHitboxValue = new FusedWorkerStrike(scene);
     }
 
@@ -137,7 +137,7 @@ export class FusedWorker extends GameObjects.Rectangle
             this.state = 'defeated';
             this.body.enable = false;
             this.body.setVelocity(0, 0);
-            this.visual.setTint(WORKER_DEFEATED_COLOR).setAlpha(0.72);
+            this.visual.setFillStyle(WORKER_DEFEATED_COLOR).setAlpha(0.72);
             return true;
         }
 
@@ -216,20 +216,20 @@ export class FusedWorker extends GameObjects.Rectangle
     private updateVisual (): void
     {
         this.visual
-            .setPosition(Math.round(this.x), Math.round(this.y))
-            .setFlipX(this.facing > 0);
+            .setPosition(Math.round(this.x), Math.round(this.y));
 
         if (this.state === 'windup' || this.state === 'attack')
         {
-            this.visual.setTint(WORKER_WINDUP_COLOR);
+            this.visual.setFillStyle(WORKER_WINDUP_COLOR);
         }
         else if (this.state === 'hit')
         {
-            this.visual.setTint(WORKER_HIT_COLOR);
+            this.visual.setFillStyle(WORKER_HIT_COLOR);
         }
         else if (this.state !== 'defeated')
         {
-            this.visual.clearTint().setAlpha(this.state === 'inactive' ? 0.72 : 1);
+            this.visual.setFillStyle(this.state === 'inactive' ? WORKER_DORMANT_COLOR : WORKER_ALERT_COLOR)
+                .setAlpha(this.state === 'inactive' ? 0.72 : 1);
         }
     }
 }

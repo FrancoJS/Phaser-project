@@ -9,6 +9,8 @@ export class PlayerInput
     private readonly jump: Phaser.Input.Keyboard.Key;
     private readonly attack: Phaser.Input.Keyboard.Key;
     private readonly interact: Phaser.Input.Keyboard.Key;
+    private readonly crouch: Phaser.Input.Keyboard.Key;
+    private readonly alternateCrouch: Phaser.Input.Keyboard.Key;
 
     constructor (scene: Scene)
     {
@@ -26,6 +28,8 @@ export class PlayerInput
         this.jump = keyboard.addKey(Input.Keyboard.KeyCodes.SPACE);
         this.attack = keyboard.addKey(Input.Keyboard.KeyCodes.J);
         this.interact = keyboard.addKey(Input.Keyboard.KeyCodes.E);
+        this.crouch = keyboard.addKey(Input.Keyboard.KeyCodes.S);
+        this.alternateCrouch = keyboard.addKey(Input.Keyboard.KeyCodes.DOWN);
     }
 
     getMoveAxis (): number
@@ -59,6 +63,11 @@ export class PlayerInput
     isInteractJustPressed (): boolean
     {
         return Input.Keyboard.JustDown(this.interact);
+    }
+
+    get isCrouchDown (): boolean
+    {
+        return this.crouch.isDown || this.alternateCrouch.isDown;
     }
 
     get hasMovementInput (): boolean

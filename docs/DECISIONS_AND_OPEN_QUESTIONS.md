@@ -34,6 +34,13 @@
 - La prueba del origen histórico de la nave y la activación de una estructura mayor no se incluirán en la demo.
 - El guardián será un jefe de vigilancia que sobrevive desactivado tras el encuentro final.
 
+### Reset de integración visual
+
+- La ejecución visual V1 integrada fue retirada del runtime; no define la producción V2.
+- La demo vuelve a placeholders geométricos neutrales sin modificar layout ni reglas de gameplay.
+- La producción visual futura comienza con conceptos aprobados y análisis de composición; los conceptos no son assets jugables por defecto.
+- Las capas y factores de parallax se decidirán por escena después de analizar cada concepto.
+
 
 ### Nave, comunidades y nueva apertura
 
@@ -57,8 +64,8 @@
 
 ## Propuestas provisionales
 
-- Representación visual del protagonista entre `32×48` y `40×56 px`.
-- Collider aproximado de `22×40 px`, ligeramente más estrecho que el sprite.
+- Representación visual final del protagonista y sus módulos de producción.
+- Capas, factores de parallax, paleta, tileset, iluminación y siluetas V2.
 - Tuning inicial centralizado para la futura Fase 1:
   - Velocidad máxima: `160 px/s`.
   - Aceleración terrestre: `1.200 px/s²`.

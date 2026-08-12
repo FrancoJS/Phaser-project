@@ -29,15 +29,9 @@ const NPC_DIALOGUES: Record<string, DialogueSequence> = {
     }
 };
 
-const NPC_FRAMES: Record<string, number> = {
-    cultivator: 80,
-    technician: 84,
-    watcher: 88
-};
-
 export class CommunityNpc
 {
-    readonly sprite: GameObjects.Sprite;
+    readonly sprite: GameObjects.Rectangle;
     readonly dialogue: DialogueSequence;
     private readonly prompt: GameObjects.Text;
 
@@ -48,9 +42,7 @@ export class CommunityNpc
         y: number
     )
     {
-        this.sprite = scene.add.sprite(x, y, 'opening-characters', NPC_FRAMES[id])
-            .setDepth(4)
-            .play(`opening-npc-${id}`);
+        this.sprite = scene.add.rectangle(x, y, 30, 48, 0x7c858c).setDepth(4);
         this.dialogue = NPC_DIALOGUES[id];
         this.prompt = scene.add.text(x, y - 54, 'E', {
             color: '#d5e5df',

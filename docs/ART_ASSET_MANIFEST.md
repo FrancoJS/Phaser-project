@@ -1,89 +1,26 @@
-# Manifiesto de assets visuales V1
+# Manifiesto de assets visuales
 
-## Alcance
+## Estado del reset artístico — 2026-08-12
 
-Esta pasada reemplaza las representaciones visibles del greybox actual sin cambiar gameplay. Los PNG fueron creados con la generación de imágenes integrada de Codex, usando como única referencia visual el mockup aprobado del propio proyecto. No se añadieron paquetes ni assets de terceros.
+La integración visual/artística V1 fue retirada del runtime. La demo usa ahora placeholders geométricos neutrales generados con primitivas de Phaser. No hay PNG ni spritesheets artísticos cargados desde `public/assets`.
 
-## Assets integrados
+## Assets V1 retirados
 
-| Uso | Archivo | Tamaño lógico |
-|---|---|---:|
-| Fondo de acceso y exploración | `public/assets/backgrounds/access-corridor.png` | `640×360` |
-| Fondo de arena | `public/assets/backgrounds/guardian-chamber.png` | `640×360` |
-| Revelación final | `public/assets/backgrounds/megastructure-reveal.png` | `640×360` |
-| Protagonista | `public/assets/player/explorer-idle.png` | `36×52` |
-| Trabajador fusionado | `public/assets/enemies/fused-worker.png` | `46×64` |
-| Guardián de vigilancia | `public/assets/bosses/vigilance-guardian.png` | `140×180` |
-| Criatura abrepuertas | `public/assets/creatures/door-creature.png` | `24×18` |
-| Plataforma modular | `public/assets/environment/catwalk-tile.png` | `64×24` |
-| Puerta de seguridad | `public/assets/environment/security-gate.png` | `32×160` |
-| Señal de peligro | `public/assets/environment/danger-signal.png` | `48×108` |
-| Checkpoint | `public/assets/environment/checkpoint-relay.png` | `34×130` |
+Se eliminaron del árbol activo los fondos de acceso, arena y revelación; el protagonista, trabajador fusionado, guardián y criatura; plataformas, puertas, señales y checkpoint; y todo el set de la apertura (fondos, planos del precipicio, personajes, esclusas, vapor, paneles y evidencia).
 
-## Prompt set final
+Git conserva el historial de estos archivos. Los conceptos y mockups de documentación se mantienen porque no eran assets de runtime y conservan valor histórico; no deben reutilizarse automáticamente como referencia de producción V2.
 
-Todos los prompts compartieron estas restricciones: pixel art original de vista lateral, clusters deliberados, bordes duros, sin antialiasing, sin texto, marcas de agua ni composiciones reconocibles de las referencias conceptuales.
+## Estado del runtime
 
-- Protagonista: explorador humano con traje industrial desgastado, silueta clara y herramienta neutral sin definir arma.
-- Enemigo: trabajador de mantenimiento fusionado asimétricamente con una herramienta industrial, inquietante pero no gore.
-- Guardián: aparato ancestral de vigilancia y contención, torso de losa, sensor rojo y brazo de golpe legible.
-- Criatura: organismo-máquina pequeño y protector, caparazón cerámico y núcleo menta, no mascota humanoide.
-- Acceso: corredor de emergencia abandonado con paneles, tuberías, pozos y plano jugable despejado.
-- Arena: cámara monumental simétrica de vigilancia con gran puerta sellada y espacio central para el combate.
-- Revelación: redes de puentes y costillas industriales perdiéndose en niebla frente a una puerta de escala extrema.
-- Props: pasarela repetible, compuerta vertical, alarma roja y relé de emergencia cian dentro de la misma paleta.
+| Elemento | Presentación provisional |
+|---|---|
+| Personajes, enemigo, criatura y guardián | Rectángulos neutrales con cambios de color de estado. |
+| Plataformas, puertas y checkpoint | Rectángulos geométricos. |
+| Fondos y revelación | Campos de color neutros, sin composición artística. |
+| Esclusas, habitantes y evidencia | Primitivas simples; se conserva su lógica. |
 
-Los recortes se generaron sobre chroma uniforme, se limpiaron localmente y se redujeron con nearest-neighbor. Los fondos se exportaron a la resolución lógica exacta `640×360`.
+## Próxima etapa
 
-## Pendiente
+Antes de producir V2 se seguirá: **concepto aprobado → análisis de composición → separación por profundidad → definición de módulos/assets → producción → integración Phaser → animación ambiental → validación en juego**.
 
-- Animaciones cuadro a cuadro del contenido posterior a la apertura.
-- Variantes de daño o destrucción que no dependan únicamente de tint.
-- Efectos pixel art para ataque, pulso, carga, impactos y rescate.
-- Revisión jugable externa de contraste en todos los tramos del recorrido.
-
-## Apertura jugable V1
-
-### Fondos pixel art
-
-| Asset | Archivo | Tamaño | Función |
-|---|---|---:|---|
-| Comunidad | `public/assets/opening/backgrounds/community.png` | `640×360` | Hábitat, vegetación, talleres y cielo artificial |
-| Puente oriental | `public/assets/opening/backgrounds/east-bridge.png` | `640×360` | Puente contemplativo y arquitectura monumental |
-
-Los tres estudios del precipicio se conservan como material de producción, pero están retirados de la integración directa mientras se valida una composición sin cortes entre capas. El runtime usa temporalmente un fondo geométrico sobrio por profundidad y una pasarela modular clara.
-
-| Plano conservado | Archivo | Tamaño | Uso futuro previsto |
-|---|---|---:|---:|
-| Pozo lejano | `public/assets/opening/precipice/far.png` | `640×360` | Fondo lejano |
-| Arquitectura intermedia | `public/assets/opening/precipice/mid.png` | `640×360`, alpha | Fondo medio |
-| Plataforma y muro cercano | `public/assets/opening/precipice/foreground.png` | `960×360`, alpha | Plano cercano |
-
-El plano jugable conserva colliders invisibles separados del arte. El spritesheet del protagonista no fue regenerado durante esta corrección.
-
-Los tres fondos se generaron con ImageGen en modo integrado y después se adaptaron localmente a `640×360`, paleta reducida y clusters `2×2` sin antialiasing.
-
-Prompts finales resumidos:
-
-- Precipicio lejano: pozo vertical aparentemente infinito, grandes masas laterales, puentes distantes, luz atmosférica fría y espacio negativo central.
-- Precipicio intermedio: soportes, tuberías y pasarelas aisladas sobre chroma uniforme, siempre por debajo del contraste del plano jugable.
-- Precipicio cercano: plataforma quebrada continua y muro monumental con esclusa sobre chroma uniforme; espacio limpio para la silueta del personaje.
-- Comunidad: hábitat industrial adaptado con viviendas, cultivos, agua, taller, ropa y cielo azul proyectado con costuras visibles; sin personajes.
-- Puente: puente metálico continuo, monumentos industriales abstractos, maquinaria suspendida y profundidad azul fría; sin personajes ni huellas.
-
-Los conceptos se usaron como referencias de composición, paleta y atmósfera, no como imágenes para copiar literalmente.
-
-### Sprites y módulos
-
-| Asset | Archivo | Tamaño | Contenido |
-|---|---|---:|---|
-| Personajes | `public/assets/opening/characters/opening-characters.png` | `480×640` | Protagonista exterior/interior, estados contextuales, 3 NPC y 4 habitantes ambientales |
-| Cámara de esclusa | `public/assets/opening/environment/airlock-chamber-v2.png` | `320×180` | Sala de transición con inyector de desintoxicación y luces térmicas |
-| Puerta de esclusa | `public/assets/opening/environment/airlock-door-v2.png` | `512×160` | 8 frames de apertura y cierre para puerta exterior e interior |
-| Vapor de desintoxicación | `public/assets/opening/environment/airlock-vapor-v2.png` | `768×128` | 6 frames de vapor denso bajo el inyector central |
-| Panel | `public/assets/opening/environment/interaction-panel.png` | `32×32` | Panel interactivo |
-| Evidencia | `public/assets/opening/environment/trail-evidence.png` | `64×32` | Rastros humanos y marca no humana |
-
-Los sprites modulares son pixel art original generado localmente sobre cuadrícula y mantienen el collider `22×40` separado de la silueta visual.
-
-La esclusa occidental y la oriental usan una transición visual aislada: la puerta del mundo se retira, el explorador entra en una cámara a pantalla completa, recibe vapor de desintoxicación, cambia el equipo respiratorio y reaparece al otro lado. La separación evita que la cámara o Arcade Physics expongan huecos entre escenarios durante la transición. La futura versión con puertas físicas solo se retomará después de validar una composición de referencia completa.
+Las imágenes de concepto no son assets jugables por defecto. Solo podrán integrarse tras una decisión explícita basada en su función jugable. No se usarán ilustraciones panorámicas generadas como fondos estáticos únicos por defecto.
