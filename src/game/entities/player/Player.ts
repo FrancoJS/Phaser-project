@@ -4,7 +4,6 @@ import { COMBAT_TUNING, PLAYER_TUNING } from '../../config/gameplayTuning';
 import { AttackHitbox } from './AttackHitbox';
 import { PlayerInput } from './PlayerInput';
 
-const PLAYER_COLOR = 0xc8d0d9;
 const PLAYER_ATTACK_COLOR = 0xe9efff;
 const PLAYER_HURT_COLOR = 0xf07878;
 const PLAYER_DEAD_COLOR = 0x4d3030;
@@ -17,6 +16,7 @@ export class Player extends GameObjects.Rectangle
 
     private readonly playerInput: PlayerInput;
     private readonly attackHitboxValue: AttackHitbox;
+    private readonly visual: GameObjects.Image;
     private lastGroundedAt = Number.NEGATIVE_INFINITY;
     private jumpBufferedUntil = Number.NEGATIVE_INFINITY;
     private attackEndsAt = Number.NEGATIVE_INFINITY;
@@ -51,13 +51,15 @@ export class Player extends GameObjects.Rectangle
             .setMaxVelocity(PLAYER_TUNING.maxSpeed, PLAYER_TUNING.maxFallSpeed)
             .setCollideWorldBounds(true);
 
-        this.setDepth(2);
+        this.setDepth(2).setAlpha(0);
+        this.visual = scene.add.image(x, y, 'player-explorer').setDepth(3);
         this.playerInput = new PlayerInput(scene);
         this.attackHitboxValue = new AttackHitbox(scene);
     }
 
     update (time: number): void
     {
+        this.updateVisual(time);
         this.attackHitboxValue.update(time);
 
         if (this.state === 'dead')
@@ -73,7 +75,7 @@ export class Player extends GameObjects.Rectangle
 
         if (this.state === 'hurt')
         {
-            this.setFillStyle(PLAYER_COLOR).setAlpha(1);
+            this.visual.clearTint().setAlpha(1);
         }
 
         if (this.state === 'attack')
@@ -85,7 +87,7 @@ export class Player extends GameObjects.Rectangle
             }
 
             this.attackHitboxValue.deactivate();
-            this.setFillStyle(PLAYER_COLOR);
+            this.visual.clearTint();
         }
 
         const grounded = this.isGrounded();
@@ -130,13 +132,13 @@ export class Player extends GameObjects.Rectangle
         if (this.healthValue === 0)
         {
             this.state = 'dead';
-            this.setFillStyle(PLAYER_DEAD_COLOR).setAlpha(1);
+            this.visual.setTint(PLAYER_DEAD_COLOR).setAlpha(1);
             return true;
         }
 
         this.state = 'hurt';
         this.hurtEndsAt = time + COMBAT_TUNING.hurtDurationMs;
-        this.setFillStyle(PLAYER_HURT_COLOR);
+        this.visual.setTint(PLAYER_HURT_COLOR);
         return true;
     }
 
@@ -158,6 +160,15 @@ export class Player extends GameObjects.Rectangle
     get isDead (): boolean
     {
         return this.state === 'dead';
+    }
+
+    forceDefeat (): void
+    {
+        this.healthValue = 0;
+        this.attackHitboxValue.deactivate();
+        this.body.setAcceleration(0, 0).setVelocity(0, 0);
+        this.state = 'dead';
+        this.visual.setTint(PLAYER_DEAD_COLOR).setAlpha(1);
     }
 
     private applyHorizontalMovement (grounded: boolean): void
@@ -213,7 +224,7 @@ export class Player extends GameObjects.Rectangle
             this.y + 4,
             time
         );
-        this.setFillStyle(PLAYER_ATTACK_COLOR);
+        this.visual.setTint(PLAYER_ATTACK_COLOR);
     }
 
     private applyVariableJumpHeight (): void
@@ -246,6 +257,18 @@ export class Player extends GameObjects.Rectangle
     {
         const isBlinking = Math.floor(time / 80) % 2 === 0;
 
-        this.setAlpha(isBlinking ? 0.55 : 1);
+        this.visual.setAlpha(isBlinking ? 0.42 : 1);
+    }
+
+    private updateVisual (time: number): void
+    {
+        this.visual
+            .setPosition(Math.round(this.x), Math.round(this.y))
+            .setFlipX(this.facing < 0);
+
+        if (this.state === 'hurt')
+        {
+            this.updateInvulnerabilityVisual(time);
+        }
     }
 }

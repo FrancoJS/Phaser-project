@@ -26,9 +26,9 @@ Eliminar ejemplos solo cuando se comprenda su función.
 
 Crear documentación.
 
-Crear primer commit.
+Revisar el diff y conservar los cambios organizados por fase.
 
-Configurar repositorio remoto privado si corresponde.
+No crear commits ni publicar cambios salvo solicitud expresa.
 
 Resultado verificable
 
@@ -156,13 +156,17 @@ Tareas
 
 Dividir el recorrido en segmentos.
 
+Crear el precipicio occidental, las dos esclusas, la comunidad y el puente oriental.
+
+Implementar el punto de encuentro vacío y una evidencia provisional de los compañeros.
+
 Crear plataformas.
 
 Colocar enemigos.
 
-Crear puerta y cámara del científico temporales.
+Crear prólogo jugable, puerta sellada y rescate provisional de la criatura.
 
-Crear zonas de activación.
+Crear rastros indirectos de la criatura y zonas de presión del sistema de vigilancia.
 
 Implementar cambio de ritmo.
 
@@ -176,35 +180,23 @@ Resultado verificable
 
 La demo puede recorrerse de principio a fin en 10 a 15 minutos usando arte temporal.
 
-Fase 5 — Narrativa interactiva
+Fase 5 — Narrativa ambiental mínima
 
 Objetivo
 
-Integrar la primera prueba de la humanidad.
+Integrar el prólogo, los rastros de la criatura y la presencia del guardián sin explicar el mundo mediante exposición directa.
 
 Tareas
 
-Diseñar grabación.
+Validar que el prólogo comunique seguir a la criatura, peligro y rescate.
 
-Activación.
+Usar únicamente luces, puertas, maquinaria y composición provisional.
 
-Texto o audio temporal.
-
-Bloqueo controlado del jugador.
-
-Reacción de la estructura.
-
-Luces.
-
-Alarmas.
-
-Puertas.
-
-Cambio del escenario.
+No integrar prueba humana, activación ni grabación en esta demo.
 
 Resultado verificable
 
-El jugador comprende que encontró un vestigio humano y que su activación provocó una consecuencia.
+El jugador comprende, sin texto obligatorio, que siguió a una criatura, fue detectado por un guardián y llegó a su cámara de vigilancia.
 
 Fase 6 — Jefe o minijefe
 
@@ -246,33 +238,25 @@ Definir la identidad artística antes de producir todos los assets.
 
 Tareas
 
-En Krita:
+En Krita o Aseprite:
 
-Protagonista.
+Precipicio occidental.
 
-Primera sala.
+Comunidad con cielo artificial.
 
-Cámara del científico.
+Puente oriental.
+
+Protagonista provisional.
+
+Primera sala industrial.
 
 Enemigo.
 
-Jefe.
+Guardián.
 
-Puerta.
+Puerta y revelación monumental.
 
-Megaciudad.
-
-En Aseprite:
-
-Paleta provisional.
-
-Mockup.
-
-Protagonista temporal refinado.
-
-Primer tile.
-
-Primer prop.
+Paleta, mockup y primer prop de validación.
 
 Resultado verificable
 
@@ -294,7 +278,7 @@ Primera sala.
 
 Enemigo.
 
-Cámara del científico.
+Comunidad, criatura y guardián.
 
 Efectos.
 
@@ -442,6 +426,6 @@ Implementar cámara.
 
 Ajustar valores.
 
-Crear commit pequeño.
+Revisar cambios pequeños antes de continuar.
 
 No avanzar al ataque hasta que el controlador sea estable.

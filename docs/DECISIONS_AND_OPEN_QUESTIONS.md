@@ -22,12 +22,32 @@
 ### Dirección visual y narrativa
 
 - El mundo es ciencia ficción industrial con horror cósmico, megastructuras y biomecánica.
-- El protagonista es un hombre ordinario que busca pruebas de la humanidad.
-- La humanidad desapareció hace milenios y se considera un mito.
-- Una máquina de observación detectó entidades fuera de la dimensión humana; la caída ocurrió desde el interior.
+- El protagonista es un explorador ordinario perteneciente a una comunidad humana aislada.
+- La humanidad abandonó su planeta hace milenios y sobrevive fragmentada en comunidades que desconocen la existencia de las demás.
+- Una mente humana excepcional descubrió seres interdimensionales, perdió la razón y no fue creída; la tecnología o circunstancia exacta de la observación sigue abierta.
 - Las entidades no se mostrarán claramente en la demo.
 - La narrativa será principalmente ambiental y el asombro es la emoción central.
 - Primero se valida el recorrido en gris; el arte temporal es válido durante el prototipo.
+- La derrota inicial de la demo es jugable: el protagonista sigue a una criatura desconocida hasta un guardián de vigilancia, que casi lo mata; la criatura lo rescata.
+- El guardián del prólogo es la misma presencia que se revela completa al final de la demo.
+- La criatura abre puertas selladas y guía indirectamente al protagonista; no tendrá IA de acompañante en la demo.
+- La prueba del origen histórico de la nave y la activación de una estructura mayor no se incluirán en la demo.
+- El guardián será un jefe de vigilancia que sobrevive desactivado tras el encuentro final.
+
+
+### Nave, comunidades y nueva apertura
+
+- La humanidad vive dentro de una nave capaz de expandir su infraestructura según necesidades humanas.
+- Las guerras y otra causa desconocida dejaron su expansión fuera de control.
+- Cada comunidad conserva una parte incompleta o contradictoria de la historia.
+- Muchas comunidades creen que podrían habitar aquello que sus antepasados llamaban "Tierra".
+- La comunidad del protagonista es estable, tiene vegetación, habitantes y un cielo artificial.
+- El aire exterior no es respirable y las entradas usan esclusas de despresurización.
+- La demo comienza con el protagonista sentado al borde de un precipicio, mirando hacia la izquierda.
+- El camino avanza hacia la derecha: esclusa occidental, comunidad, punto de encuentro vacío, esclusa oriental y puente monumental.
+- Sus compañeros ya partieron cuando llega al punto de encuentro.
+- Después del puente, la búsqueda de los compañeros conduce al encuentro con la criatura y posteriormente con el guardián.
+- El primer bloque, hasta el puente, no requiere combate, enemigos ni criatura.
 
 ## Propuestas provisionales
 
@@ -43,20 +63,31 @@
   - Jump buffer: `120 ms`.
 - El ataque inicial será temporal y no decidirá el arma definitiva.
 - No se implementarán dash, bloqueo, parry o combo antes de validar ataque básico.
-- El minijefe puede representar un primer paso de redención, no necesariamente la derrota principal.
+- La criatura puede vincularse con parry en el juego posterior; esa mecánica no se implementará en la demo.
+- El set provisional del guardián usa golpe frontal, pulso de área y carga corta; se validará y ajustará mediante juego.
 
 Estas propuestas se validan en juego y pueden cambiar sin alterar la visión del proyecto.
 
 ## Preguntas abiertas
 
+
+### Comunidad, compañeros y apertura
+
+- Nombre, cultura y creencias de la comunidad del protagonista.
+- Cantidad e identidad de los compañeros y su relación con el protagonista.
+- Por qué se marcharon antes y qué evidencia dejaron.
+- Diseño exacto del equipo respiratorio y las esclusas.
+- Cantidad y contenido de los NPC interactivos.
+- Si el cielo artificial presenta fallos visibles o funciona perfectamente.
+- Si el puente incluye un salto básico o es completamente contemplativo.
+- Momento exacto de aparición de la criatura después del puente.
+- Qué contenido debe recortarse si la nueva apertura supera el presupuesto de 15 minutos.
+
 ### Protagonista y derrota inicial
 
-- ¿Por qué cree que la humanidad existió?
-- ¿Qué prueba encontró antes del juego?
-- ¿Qué pierde, qué error comete y qué culpa carga?
-- ¿Qué significa su redención?
-- ¿La derrota ocurre antes de la demo, al inicio, durante la activación o solo mediante sus consecuencias?
-- ¿Es jugable o narrativa?
+- ¿Qué versión del pasado humano aprendió en su comunidad?
+- ¿Qué fragmento histórico conserva su comunidad?
+- ¿Qué pierde durante el incidente, qué culpa carga y qué significa su redención?
 - ¿Cómo impulsa la búsqueda de la humanidad?
 
 ### Científico, catástrofe y entidades
@@ -64,17 +95,15 @@ Estas propuestas se validan en juego y pueden cambiar sin alterar la visión del
 - ¿Quién era el científico y trabajaba solo?
 - ¿La máquina observó o abrió una conexión?
 - ¿Su grabación es confiable? ¿Sobrevivió de alguna forma?
-- ¿Cuánto duró la catástrofe y la humanidad desapareció o fue transformada?
+- ¿Cuánto duraron las guerras y cuántas comunidades sobrevivieron?
 - ¿Las máquinas actuaron por corrupción o por instrucciones humanas?
 - ¿Qué son las entidades y por qué no pueden materializarse normalmente?
 - ¿La señal continúa activa y el protagonista puede ser observado?
 
 ### Demo
 
-- ¿Qué prueba humana concreta descubre el protagonista?
-- ¿Qué activa la estructura y qué consecuencia provoca?
-- ¿Por qué aparece el jefe, cuál era su función y cómo termina el encuentro?
-- ¿La demo usa texto, voz o ambos?
+- ¿Qué ataques, duración y desenlace jugable tendrá el guardián?
+- ¿La demo usa texto, voz o solo narrativa ambiental mínima?
 - ¿Qué muestra exactamente la revelación final?
 - ¿Qué color o lenguaje visual representa la señal?
 
@@ -91,12 +120,13 @@ Estas propuestas se validan en juego y pueden cambiar sin alterar la visión del
 | Gate | Decisión requerida | Bloquea |
 |---|---|---|
 | G1 | Escala visual, collider, cámara y resolución | Producción de arte |
-| G2 | Derrota o fracaso inicial y relación con la redención | Cierre del recorrido greybox |
-| G3 | Prueba humana, activación y formato narrativo | Narrativa interactiva |
-| G4 | Función, aparición y desenlace del minijefe | Jefe o minijefe |
+| G2 | Resuelto: derrota jugable inicial y rescate de la criatura | Cierre del recorrido greybox |
+| G3 | Reformulado: el origen de la nave y una activación mayor quedan fuera de la demo | Narrativa histórica futura |
+| G4 | Resuelto provisionalmente: guardián de vigilancia, tres ataques legibles y supervivencia desactivada | Implementación y ajuste del jefe |
 | G5 | Paleta, tile size y siluetas | Producción de arte |
 | G6 | Estrategia y licencias de audio/voz | Audio final |
 | G7 | Aprobación de una dependencia de testing cuando exista lógica pura valiosa | Testing automatizado |
+| G8 | Compañeros, evidencia, NPC y duración medida de la apertura | Cierre de la apertura |
 
 ## Regla de decisión
 

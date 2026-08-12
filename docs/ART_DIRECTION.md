@@ -11,6 +11,8 @@ No se producirá arte final antes de validar control, cámara, escala y recorrid
 - El proyecto utiliza pixel art.
 - La vista es lateral y el protagonista debe sentirse pequeño frente al mundo.
 - La identidad visual combina megastructuras industriales, horror cósmico y biomecánica.
+- Los exteriores deben incluir espacios liminales, construcciones absurdas y estructuras gigantes difíciles de reconocer como obras humanas.
+- La comunidad del protagonista contrasta con el exterior mediante vegetación, actividad cotidiana y un cielo artificial visible dentro de un espacio cerrado.
 - La demo debe mostrar belleza dentro de la decadencia, sin convertir el escenario en una masa visual uniforme.
 - Las referencias se usan para cualidades abstractas y no para copiar personajes, iconografía, paletas, escenarios, composiciones ni assets.
 - Krita se utilizará para bocetos y mockups; Aseprite para sprites y animaciones cuando corresponda.
@@ -45,7 +47,28 @@ El resultado documentará ajustes propuestos para escala visual, collider, cáma
 
 | Gate | Decisión pendiente | Bloquea |
 |---|---|---|
-| G1 | Validar escala, collider, cámara, composición y resolución | Producción de arte |
-| G5 | Aprobar paleta, tile size y siluetas | Producción de arte |
+| G1 | Resuelto para V1: representación `36×52`, collider `22×40`, cámara y composición validados en `640×360` | Revisión antes de animación final |
+| G5 | Resuelto para V1: paleta y siluetas aprobadas a partir del mockup; no se adopta todavía un tileset global | Producción de animaciones y variantes |
 
-Siguen abiertas la paleta final, el tile size, el diseño del protagonista, la forma de la señal y las siluetas definitivas de enemigo, jefe y maquinaria.
+## Producción visual V1 integrada
+
+- Paleta: negro azulado, acero frío, óxido contenido y rojo apagado para vigilancia.
+- El verde menta pálido queda reservado para la criatura y tecnología protectora.
+- Protagonista estático de `36×52 px`; su herramienta visual sigue siendo provisional y no decide el arma definitiva.
+- Enemigo fusionado de `46×64 px` y guardián de `140×180 px`.
+- Fondos diferenciados para acceso, cámara del guardián y revelación final.
+- Plataformas, puertas, señal de peligro y checkpoint reemplazan sus representaciones de greybox.
+- Los colliders y distancias de gameplay no fueron modificados por la integración artística.
+
+Los sprites V1 son ilustraciones estáticas con volteo, tint y feedback de estado. Siguen pendientes los frames de idle, carrera, salto, ataque, daño y ataques del guardián antes de considerar terminada la animación de producción.
+
+El manifiesto y los prompts de producción se encuentran en [ART_ASSET_MANIFEST.md](ART_ASSET_MANIFEST.md).
+
+
+## Conceptos de la nueva apertura
+
+- [Precipicio occidental](concepts/opening/01-precipice.png): silencio, vacío, equipo respiratorio y puerta hacia la comunidad.
+- [Comunidad](concepts/opening/02-community.png): refugio humano, vegetación, trabajo cotidiano y cielo proyectado.
+- [Puente oriental](concepts/opening/03-east-bridge.png): salida del hogar, arquitectura monumental y ausencia de los compañeros.
+
+Estas imágenes validan contraste, composición y atmósfera. No son fondos finales ni deben integrarse directamente en Phaser sin una adaptación jugable y una revisión a `640×360`.

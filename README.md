@@ -24,11 +24,11 @@ La viabilidad de continuar el proyecto.
 
 Concepto resumido
 
-Miles de años después de la desaparición de la humanidad, un hombre común recorre una megastructura industrial buscando pruebas de que aquella civilización realmente existió.
+Miles de años después de abandonar su planeta de origen, la humanidad sobrevive fragmentada dentro de una nave capaz de expandir su propia infraestructura. Guerras, traiciones y una causa todavía desconocida aislaron sus comunidades hasta borrar el recuerdo de que existen otros supervivientes.
 
-En su apogeo, la humanidad construyó una máquina capaz de detectar entidades ocultas fuera de nuestra dimensión. Cuando esas entidades descubrieron que podían ser observadas, comenzaron a intervenir sobre mentes, máquinas y cuerpos, provocando la destrucción de la civilización desde su interior.
+La nave continúa creciendo sin control y produce espacios liminales, construcciones absurdas y estructuras monstruosas difíciles de reconocer como obras humanas. Cada comunidad conserva una parte distinta de la historia, mientras muchas creen habitar aquello que sus antepasados llamaban "Tierra".
 
-El protagonista explorará ruinas, grabaciones, cuerpos fusionados con maquinaria y sistemas que continúan funcionando después de milenios. La historia no se explicará directamente: el jugador deberá reconstruirla.
+El protagonista es un explorador procedente de una comunidad estable con vegetación y cielo artificial. Al salir en busca de sus compañeros comenzará a reconstruir el auge tecnológico humano, el descubrimiento de seres interdimensionales y las fuerzas que llevaron a la civilización a destruirse desde dentro.
 
 Documentación
 
@@ -37,6 +37,8 @@ docs/GAME_VISION.md: visión general, pilares y propuesta de valor.
 docs/STORY_FOUNDATION.md: historia, mundo, catástrofe y protagonista.
 
 docs/DEMO_SCOPE.md: alcance exacto de la demo y recorrido de 15 minutos.
+
+docs/OPENING_SEQUENCE.md: recorrido desde el precipicio hasta el puente oriental.
 
 docs/ART_DIRECTION.md: dirección artística, cámara, composición y flujo de arte.
 

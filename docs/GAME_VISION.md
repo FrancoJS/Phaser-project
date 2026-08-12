@@ -10,9 +10,9 @@ La demo debe presentar una pequeña parte de un mundo enorme. El jugador no debe
 
 La fantasía central es:
 
-Ser un explorador diminuto que descubre vestigios de una humanidad convertida en mito dentro de una estructura industrial inconmensurable.
+Ser un explorador diminuto que abandona una comunidad humana protegida y descubre que su mundo forma parte de una estructura industrial inconmensurable habitada por otras historias humanas fragmentadas.
 
-El jugador no comienza como un salvador ni como un elegido. Es una persona común que intenta demostrar que el pasado existió.
+El jugador no comienza como un salvador ni como un elegido. Es una persona común que intenta comprender el pasado perdido de su especie y averiguar qué ocurrió con las comunidades aisladas dentro de la nave.
 
 3. Pilares de diseño
 
@@ -22,7 +22,9 @@ Cada zona, enemigo, registro y máquina debe aportar una pista o una nueva pregu
 
 El jugador debe avanzar porque necesita saber:
 
-Si la humanidad realmente existió.
+Qué ocurrió realmente con la humanidad antes del aislamiento.
+
+Si existen otras comunidades humanas.
 
 Qué ocurrió durante la catástrofe.
 
@@ -136,7 +138,7 @@ Megastructuras industriales de escala extrema.
 
 Horror cósmico sin mostrar inmediatamente a las entidades.
 
-Una humanidad convertida en mito.
+Una humanidad viva que convirtió su propia historia en mito.
 
 Un protagonista ordinario que actúa como arqueólogo.
 
@@ -184,4 +186,4 @@ La demo no necesita demostrar todos los sistemas del juego final.
 
 8. Declaración breve
 
-Un metroidvania de horror cósmico industrial donde un hombre común recorre megastructuras abandonadas buscando pruebas de una humanidad que descubrió algo que jamás debió observar.
+Un metroidvania de horror cósmico industrial donde un explorador abandona una comunidad humana aislada y recorre una nave que crece sin control, reconstruyendo la historia de una humanidad que descubrió algo que jamás debió observar.
